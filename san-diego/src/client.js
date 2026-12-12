@@ -25,9 +25,14 @@
     window.addEventListener('online', checkAvailability);
     window.addEventListener('offline', () => { oliviaLauncher.dataset.available = 'false'; });
     oliviaLauncher.onclick = () => {
-      if (!frame.hasAttribute('src')) frame.src = frame.dataset.widgetUrl;
+      if (frame.hasAttribute('src')) {
+        frame.contentWindow.postMessage('olivia:refresh', location.origin);
+      } else {
+        frame.src = frame.dataset.widgetUrl;
+      }
       panel.showModal();
       oliviaLauncher.setAttribute('aria-expanded', 'true');
+      checkAvailability();
     };
     panel.addEventListener('close', () => oliviaLauncher.setAttribute('aria-expanded', 'false'));
     window.addEventListener('message', event => {

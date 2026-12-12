@@ -46,17 +46,27 @@ export default function O7Widget({ lang }) {
           signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6500)]),
         });
         const available = response.ok && (await response.json()).available === true;
-        if (!controller.signal.aborted) setAvailability(available ? 'online' : 'offline');
+        if (!controller.signal.aborted) {
+          setAvailability(available ? 'online' : 'offline');
+          if (available) setError(false);
+        }
       } catch {
         if (!controller.signal.aborted) setAvailability('offline');
       }
     }
     const markOffline = () => setAvailability('offline');
+    const refresh = event => {
+      if (event.origin === location.origin && event.source === window.parent && event.data === 'olivia:refresh') {
+        checkAvailability();
+      }
+    };
     checkAvailability();
+    window.addEventListener('message', refresh);
     window.addEventListener('online', checkAvailability);
     window.addEventListener('offline', markOffline);
     return () => {
       controller.abort();
+      window.removeEventListener('message', refresh);
       window.removeEventListener('online', checkAvailability);
       window.removeEventListener('offline', markOffline);
     };
