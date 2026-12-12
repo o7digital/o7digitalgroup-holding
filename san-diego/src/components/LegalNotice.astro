@@ -1,16 +1,19 @@
 ---
 import { email, translate } from '../data/catalogue';
-import { legal, legalIdentity } from '../data/legal';
+import { legal, legalClosingSections, legalIdentity, legalProcessingSections, legalUseSections } from '../data/legal';
 
 const t = translate(Astro.props.lang);
 const mailto = `mailto:${email}`;
 ---
 <article class="wrap legal">
   <h1>{t(legal.title)}</h1>
+  <p class="last-updated">{t(legal.updated)}</p>
 
   <section>
-    <h2>{t(legal.publisher)}</h2>
+    <h2>1. {t(legal.link)}</h2>
+    <h3>1.1. {t(legal.publisher)}</h3>
     <p class="legal-publisher">{legalIdentity.publisher}</p>
+    <p>{t(legal.registration)}</p>
     <dl>
       <div>
         <dt>SIREN</dt>
@@ -32,21 +35,70 @@ const mailto = `mailto:${email}`;
         <dt>{t(legal.contact)}</dt>
         <dd><a class="link" href={mailto}>{email}</a></dd>
       </div>
+      <div>
+        <dt>{t(legal.website)}</dt>
+        <dd><a class="link" href={Astro.site}>{Astro.site.hostname}</a></dd>
+      </div>
     </dl>
-  </section>
 
-  <section>
-    <h2>{t(legal.hosting)}</h2>
+    <h3>1.2. {t(legal.hosting)}</h3>
     <p>{t(legal.hostingText)} {legalIdentity.host}</p>
     <p>{legalIdentity.hostAddress}, {t(legal.unitedStates)}</p>
+
+    <h3>1.3. {t(legal.development)}</h3>
+    <p>{t(legal.developedBy)} O7 Digital Consulting</p>
+    <p>{legalIdentity.address}, {t(legal.france)}</p>
+  </section>
+
+  {legalUseSections.map(([title, body], index) => (
+    <section>
+      <h2>{index + 2}. {t(title)}</h2>
+      <p>{t(body)}</p>
+    </section>
+  ))}
+
+  <section>
+    <h2>6. {t(legal.privacy)}</h2>
+    <h3>6.1. {t(legal.collected)}</h3>
+    <p>{t(legal.draft)}</p>
+    <p>{t(legal.processing)}</p>
+    <p>{t(legal.technicalData)}</p>
+    <p>{t(legal.chat)}</p>
+
+    {legalProcessingSections.map(([title, body], index) => (
+      <Fragment>
+        <h3>6.{index + 2}. {t(title)}</h3>
+        <p>{t(body)}</p>
+      </Fragment>
+    ))}
+
+    <h3>6.7. {t(legal.rightsTitle)}</h3>
+    <p>{t(legal.rights)} <a class="link" href={mailto}>{email}</a>. {t(legal.responseTime)}</p>
+
+    <h3>6.8. {t(legal.transfersTitle)}</h3>
+    <p>{t(legal.transfers)}</p>
     <p><a class="link" href={legalIdentity.hostPrivacy}>{t(legal.hostPrivacy)}</a></p>
   </section>
 
-  <section>
-    <h2>{t(legal.privacy)}</h2>
-    <p>{t(legal.draft)}</p>
-    <p>{t(legal.processing)}</p>
-    <p>{t(legal.chat)}</p>
-    <p>{t(legal.rights)} <a class="link" href={mailto}>{email}</a>.</p>
-  </section>
+  {legalClosingSections.map(([title, body], index) => (
+    <section>
+      <h2>{index + 7}. {t(title)}</h2>
+      <p>{t(body)}</p>
+    </section>
+  ))}
 </article>
+
+<style>
+  .legal h1 {
+    margin-bottom: 18px;
+  }
+
+  .legal .last-updated {
+    margin-bottom: clamp(32px, 6vw, 76px);
+  }
+
+  .legal h3 {
+    margin: 28px 0 10px;
+    font-size: 1.25rem;
+  }
+</style>

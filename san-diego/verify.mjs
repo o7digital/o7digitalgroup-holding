@@ -54,7 +54,13 @@ for (const lang of languages) {
   assert.ok(widget.includes('href="' + legalRoute + '"'));
   assert.ok(html.includes('href="' + legalRoute + '">' + t(legal.link)));
   assert.ok(notice.includes('<html lang="' + lang + '"'));
-  assert.ok(notice.includes('<h1>' + t(legal.title) + '</h1>'));
+  assert.equal(notice.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1], t(legal.title));
+  const policy = notice.match(/<article\b[^>]*class="wrap legal"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(policy, 'Legal policy article');
+  assert.deepEqual([...policy.matchAll(/<h2\b[^>]*>(\d+)\.\s/g)].map(match => match[1]),
+    ['1', '2', '3', '4', '5', '6', '7', '8']);
+  assert.deepEqual([...policy.matchAll(/<h3\b[^>]*>(\d+\.\d+)\.\s/g)].map(match => match[1]),
+    ['1.1', '1.2', '1.3', '6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '6.8']);
   assert.ok(notice.includes('rel="canonical" href="https://www.o7digitalgroup.com' + legalRoute + '"'));
   assert.ok(notice.includes('noindex,nofollow'));
   assert.ok(notice.includes(legalIdentity.siret) && notice.includes(legalIdentity.publisher));
