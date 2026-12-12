@@ -9,10 +9,21 @@
   if (slider) initCarousel(slider);
 
   const oliviaLauncher = $('[data-open-olivia]');
-  if (oliviaLauncher && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  if (oliviaLauncher && ['http:', 'https:'].includes(location.protocol)) {
     const panel = $('#olivia-panel');
     const frame = panel.querySelector('iframe');
+    const checkAvailability = async () => {
+      try {
+        const response = await fetch('/api/olivia/status/', { signal: AbortSignal.timeout(6500) });
+        oliviaLauncher.dataset.available = String(response.ok && (await response.json()).available === true);
+      } catch {
+        oliviaLauncher.dataset.available = 'false';
+      }
+    };
     oliviaLauncher.hidden = false;
+    checkAvailability();
+    window.addEventListener('online', checkAvailability);
+    window.addEventListener('offline', () => { oliviaLauncher.dataset.available = 'false'; });
     oliviaLauncher.onclick = () => {
       if (!frame.hasAttribute('src')) frame.src = frame.dataset.widgetUrl;
       panel.showModal();

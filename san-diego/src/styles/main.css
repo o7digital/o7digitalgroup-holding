@@ -158,30 +158,61 @@ footer [aria-current=page] { color: var(--accent); }
   position: fixed;
   right: clamp(16px, 3vw, 40px);
   bottom: clamp(16px, 3vw, 34px);
-  z-index: 20;
-  gap: 9px;
-  padding-inline: 17px;
-  box-shadow: 0 12px 30px #0006;
+  z-index: 19;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #c8aa70a0;
+  border-radius: 50%;
+  color: #fff5df;
+  background: linear-gradient(145deg, #4b4335, #171512);
+  box-shadow: 0 18px 38px -15px #000d, inset 0 1px #fff2;
+}
+.olivia-launcher:hover {
+  transform: translateY(-3px);
 }
 .olivia-launcher span {
-  width: 10px;
-  height: 10px;
-  border: 2px solid currentColor;
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #261f18;
   border-radius: 50%;
+  background: #d2a35f;
+}
+.olivia-launcher[data-available="true"] span {
+  background: #57db98;
+  box-shadow: 0 0 12px #57db9866;
 }
 .olivia-panel {
   position: fixed;
   inset: auto clamp(12px, 3vw, 40px) clamp(12px, 3vw, 34px) auto;
-  width: min(100% - 24px, 420px);
-  height: min(100dvh - 24px, 606px);
+  width: min(100% - 24px, 430px);
+  height: min(100dvh - 24px, 640px);
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  border: 1px solid #e3cca499;
+  border-radius: 26px;
+  background: #f7f2e9;
+  box-shadow: 0 46px 78px -28px #000c, 0 20px 38px -24px #0009;
+}
+.olivia-panel[open] {
+  animation: olivia-open 220ms ease-out both;
 }
 .olivia-panel iframe { display: block; width: 100%; height: 100%; border: 0; }
 .olivia-panel::backdrop { background: #03050572; backdrop-filter: none; }
+@keyframes olivia-open {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .olivia-panel[open] { animation: none; }
+}
 @media(max-width:1150px){
 :root{--inset:4.6vw}
 .bar{gap:12px}.nav{font-size:.9rem;gap:21px}.actions{gap:19px}.actions .btn{padding:0 22px}.steps{gap:14px}.message .lead{max-width:45vw}.steps button{font-size:.85rem}

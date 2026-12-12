@@ -20,7 +20,7 @@ Astro crée dans `dist/` les pages `/`, `/en/` et `/es/`. Le script `portable.mj
 
 ## Modifications
 
-Le chat Olivia IA est disponible sur l’aperçu local. Il utilise le widget adapté de `suitesmine-bot` et le moteur Olivia v2 sur le VPS configuré par l’alias SSH `o7-vps`. Astro transmet les messages depuis son serveur local après l’acceptation de l’avis de confidentialité. Le HTML autonome reste consultable hors connexion.
+Le widget adapté de `suitesmine-bot` utilise Olivia 3.6 sur le VPS via les fonctions Vercel de `api/olivia/`. Le service et ses règles HTTPS sont dans `services/olivia36/`. La clé `OLIVIA_WIDGET_GATEWAY_KEY` reste côté serveur et doit aussi être disponible dans l’environnement pour tester le chat sur l’aperçu local. Le HTML autonome reste consultable hors connexion.
 
 - `src/data/catalogue.js` contient les contenus traduits, les pays, les cinq photos du carrousel et l’adresse de contact.
 - `src/pages/[...lang].astro` génère les trois versions et la navigation.

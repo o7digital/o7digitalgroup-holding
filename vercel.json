@@ -3,6 +3,9 @@
   "framework": "astro",
   "buildCommand": "npm --prefix san-diego run check",
   "outputDirectory": "san-diego/dist",
+  "functions": {
+    "api/olivia/chat.mjs": { "maxDuration": 60 }
+  },
   "redirects": [
     {
       "source": "/fr/:path*",

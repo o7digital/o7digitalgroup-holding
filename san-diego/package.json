@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "vite preview --config vite.preview.mjs",
-    "check": "npm run build && node verify.mjs",
+    "check": "npm run build && node verify.mjs && node --test olivia-gateway.test.mjs",
     "mockup": "npm run check && node portable.mjs"
   },
   "dependencies": {

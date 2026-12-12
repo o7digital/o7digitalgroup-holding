@@ -46,7 +46,7 @@ export const legal = {
   transfers: 'Vercel, l’hébergeur du site, est établi aux États-Unis. Les garanties relatives aux transferts internationaux sont décrites dans la politique de confidentialité de l’hébergeur.|Vercel, the hosting provider, is based in the United States. Its privacy notice describes safeguards for international transfers.|Vercel, el proveedor de alojamiento, está establecido en Estados Unidos. Su política de privacidad describe las garantías aplicables a las transferencias internacionales.',
   formspreeTransfers: 'Formspree peut traiter les demandes de contact aux États-Unis.|Formspree may process contact inquiries in the United States.|Formspree puede tratar las solicitudes de contacto en Estados Unidos.',
   formspreePrivacy: 'Politique de confidentialité de Formspree|Formspree’s privacy policy|Política de privacidad de Formspree',
-  chat: 'Dans l’aperçu local, si vous utilisez le chat, votre message et les derniers échanges sont transmis à Olivia IA pour répondre à votre question. Votre acceptation de l’avis de confidentialité est conservée dans votre navigateur pour la durée de l’onglet.|In the local preview, if you use the chat, your message and recent exchanges are sent to Olivia AI to answer your question. Your acceptance of the privacy notice is kept in your browser for the life of the tab.|En la vista previa local, si usas el chat, tu mensaje y los últimos intercambios se envían a Olivia IA para responder a tu pregunta. Tu aceptación del aviso de privacidad se conserva en el navegador mientras la pestaña esté abierta.',
+  chat: 'Si vous utilisez le chat, votre message et les derniers échanges sont transmis à Olivia IA et à OpenAI pour répondre à votre question. Votre acceptation de l’avis de confidentialité est conservée dans votre navigateur pour la durée de l’onglet.|If you use the chat, your message and recent exchanges are sent to Olivia AI and OpenAI to answer your question. Your acceptance of the privacy notice is kept in your browser for the life of the tab.|Si usas el chat, tu mensaje y los últimos intercambios se envían a Olivia IA y OpenAI para responder a tu pregunta. Tu aceptación del aviso de privacidad se conserva en el navegador mientras la pestaña esté abierta.',
 };
 
 export const legalUseSections = [
@@ -66,17 +66,17 @@ export const legalUseSections = [
     'El sitio puede contener enlaces a recursos externos. O7 Digital Consulting no controla esos sitios de terceros y declina toda responsabilidad por su disponibilidad, contenido o seguridad. Crear enlaces hacia este sitio requiere la autorización previa por escrito de la entidad editora.',
   ].join('|')],
   ['Cookies|Cookies|Cookies', [
-    'L’aperçu local utilise le stockage de session du navigateur pour mémoriser votre choix concernant l’avis de confidentialité du chat. Vous pouvez effacer ces informations dans les paramètres de votre navigateur.',
-    'The local preview uses browser session storage to remember your choice about the chat privacy notice. You can clear this information in your browser settings.',
-    'La vista previa local utiliza el almacenamiento de sesión del navegador para recordar tu elección sobre el aviso de privacidad del chat. Puedes eliminar esta información en la configuración del navegador.',
+    'Le chat utilise le stockage de session du navigateur pour mémoriser votre choix concernant l’avis de confidentialité du chat. Un cookie technique d’une heure sert à limiter les abus du chat. Vous pouvez effacer ces informations dans les paramètres de votre navigateur.',
+    'The chat uses browser session storage to remember your choice about the chat privacy notice. A one-hour technical cookie is used to limit chat abuse. You can clear this information in your browser settings.',
+    'El chat utiliza el almacenamiento de sesión del navegador para recordar tu elección sobre el aviso de privacidad del chat. Una cookie técnica de una hora sirve para limitar el abuso del chat. Puedes eliminar esta información en la configuración del navegador.',
   ].join('|')],
 ];
 
 export const legalProcessingSections = [
   ['Base légale du traitement|Legal basis|Base jurídica del tratamiento', [
-    'Le consentement pour les demandes de contact et le chat de l’aperçu local, l’intérêt légitime pour assurer le fonctionnement du site, et l’obligation légale pour les données comptables.',
-    'Consent for contact inquiries and chat in the local preview, legitimate interests in operating the site, and legal obligations for accounting records.',
-    'El consentimiento para las solicitudes de contacto y el chat de la vista previa local, el interés legítimo para operar el sitio y la obligación legal para los datos contables.',
+    'Le consentement pour les demandes de contact et le chat, l’intérêt légitime pour assurer le fonctionnement du site, et l’obligation légale pour les données comptables.',
+    'Consent for contact inquiries and chat, legitimate interests in operating the site, and legal obligations for accounting records.',
+    'El consentimiento para las solicitudes de contacto y el chat, el interés legítimo para operar el sitio y la obligación legal para los datos contables.',
   ].join('|')],
   ['Finalités du traitement|Purposes of processing|Finalidades del tratamiento', [
     'Répondre aux demandes de contact, établir une relation commerciale ou informative, assurer le fonctionnement technique du site et respecter les obligations légales de conservation. Les données ne sont jamais revendues.',
@@ -84,9 +84,9 @@ export const legalProcessingSections = [
     'Responder a las solicitudes de contacto, establecer una relación comercial o informativa, asegurar el funcionamiento técnico del sitio y cumplir las obligaciones legales de conservación. Los datos personales nunca se revenden.',
   ].join('|')],
   ['Destinataires des données|Recipients|Destinatarios de los datos', [
-    'O7 Digital Consulting et les prestataires nécessaires, dont Vercel pour l’hébergement, Formspree pour le formulaire de contact et Olivia IA lorsque le chat est utilisé dans l’aperçu local.',
-    'O7 Digital Consulting and service providers needed to operate the site, including Vercel for hosting, Formspree for the contact form, and Olivia AI if you use chat in the local preview.',
-    'O7 Digital Consulting y los proveedores necesarios, entre ellos Vercel para el alojamiento, Formspree para el formulario de contacto y Olivia IA cuando se usa el chat en la vista previa local.',
+    'O7 Digital Consulting et les prestataires nécessaires, dont Vercel pour l’hébergement, Formspree pour le formulaire de contact et OpenAI pour la génération des réponses d’Olivia IA.',
+    'O7 Digital Consulting and service providers needed to operate the site, including Vercel for hosting, Formspree for the contact form, and OpenAI for generating Olivia AI replies.',
+    'O7 Digital Consulting y los proveedores necesarios, entre ellos Vercel para el alojamiento, Formspree para el formulario de contacto y OpenAI para generar las respuestas de Olivia IA.',
   ].join('|')],
   ['Durée de conservation|Retention periods|Plazos de conservación', [
     'Demandes de contact : 12 mois. Prospects et clients : 3 ans. Données comptables : 10 ans. Le choix lié au chat est conservé pour la durée de l’onglet.',

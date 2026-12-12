@@ -152,9 +152,13 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
 </footer>
 <AnalyticsConsent lang={lang}/>
 {!isLegal && <>
-  <button class="btn primary olivia-launcher" type="button" data-open-olivia aria-label={t(olivia.open)}
+  <button class="olivia-launcher" type="button" data-open-olivia aria-label={t(olivia.open)}
     aria-haspopup="dialog" aria-controls="olivia-panel" aria-expanded="false" hidden>
-    <span aria-hidden="true"></span>{t(olivia.name)}
+    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7.9 20.1a9 9 0 1 0-4-4L3 21z" />
+      <path d="M8 12h.01m4 0h.01m4 0h.01" />
+    </svg>
+    <span aria-hidden="true"></span>
   </button>
   <dialog id="olivia-panel" class="olivia-panel" aria-label={t(olivia.name)}>
     <iframe title={t(olivia.name)} data-widget-url={`/olivia-widget/${lang}/`}></iframe>
