@@ -2,6 +2,7 @@ export const copy={
 group:'Le groupe|The group|El grupo',
 expert:'Expertises|Expertise|Servicios',platform:'Plateformes|Platforms|Plataformas',work:'Réalisations|Our work|Proyectos',contact:'Contact|Contact|Contacto',
 intro:'Groupe technologique international|International technology group|Grupo tecnológico internacional',
+officialSite:'Site officiel|Official website|Sitio oficial',
 ourExp:'Nos expertises|Our expertise|Servicios',ourPlat:'Nos plateformes|Our platforms|Plataformas',
 eTitle:'Du premier clic<br>au <em>suivi client.</em>|From first click<br>to <em>follow-up.</em>|Del primer clic<br>al <em>seguimiento.</em>',
 eIntro:'Une recherche sur Google, une visite sur votre site, une demande de devis. o7 Digital Consulting relie ces étapes à vos outils de vente et accompagne vos équipes après la mise en ligne.|A Google search leads to a website visit, then a quote request. o7 Digital Consulting connects those steps to your sales tools and supports your team after launch.|Una búsqueda en Google lleva a una visita a tu sitio y luego a una solicitud de cotización. o7 Digital Consulting conecta estos pasos con tus herramientas de venta y acompaña a tu equipo después del lanzamiento.',

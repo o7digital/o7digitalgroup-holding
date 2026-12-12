@@ -1,5 +1,10 @@
 
 ---
-const { href = '#top' } = Astro.props;
+const { href = '#top', officialSite } = Astro.props;
+const label = officialSite ? `o7 Digital Group — ${officialSite}` : 'o7 Digital Group';
 ---
-<a class="brand" href={href} aria-label="o7 Digital Group"><svg viewBox="0 0 80 45" aria-hidden="true"><circle cx="22" cy="22.5" r="16.5" fill="none" stroke="currentColor" stroke-width="11"/><path d="M46 1.5H80L56 43.5H43L61 12H46Z" fill="#d7ff63"/></svg><div><span>DIGITAL</span><span>GROUP</span></div></a>
+<a class:list={['brand', { 'brand-official': officialSite }]} href={href} aria-label={label}>
+  <svg viewBox="0 0 80 45" aria-hidden="true"><circle cx="22" cy="22.5" r="16.5" fill="none" stroke="currentColor" stroke-width="11"/><path d="M46 1.5H80L56 43.5H43L61 12H46Z" fill="#d7ff63"/></svg>
+  <div><span>DIGITAL</span><span>GROUP</span></div>
+  {officialSite && <small>{officialSite}</small>}
+</a>

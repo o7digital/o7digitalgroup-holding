@@ -8,6 +8,8 @@ header{border-bottom:1px solid #ffffff15;position:relative;z-index:10;background
 .bar{height:clamp(82px,6.7vw,102px);justify-content:space-between;gap:24px}
 .brand{gap:10px;line-height:.96;font-size:clamp(15px,1.13vw,19px);font-weight:800;letter-spacing:-.025em}
 .brand span{display:block}.brand span+span{letter-spacing:.041em}.brand svg{width:4.55em}
+.brand.brand-official{display:grid;grid-template-columns:auto auto;row-gap:5px}
+.brand-official small{grid-column:1 / -1;color:var(--accent);font-size:.76rem;font-weight:700;line-height:1.2;letter-spacing:.01em}
 .nav{gap:clamp(22px,3vw,52px);font-size:.97rem;font-weight:570}
 .nav a:hover,.langBtn:hover,footer a:hover,.link:hover{color:var(--accent)}
 .actions{gap:clamp(18px,2.3vw,48px)}.lang{position:relative}.langBtn{font-weight:650;gap:7px;font-size:.93rem}.langBtn svg:last-child{width:13px}
