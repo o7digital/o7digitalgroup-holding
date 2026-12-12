@@ -6,7 +6,7 @@ import { legal, legalIdentity, pagePath } from './src/data/legal.js';
 import { olivia } from './src/data/olivia.js';
 import { industries, portfolioCopy, projects } from './src/data/portfolio.js';
 
-assert.deepEqual([regions.length, features.length, projects.length, products.length, services.length],[4,5,53,6,9]);
+assert.deepEqual([regions.length, features.length, projects.length, products.length, services.length],[4,5,54,6,9]);
 assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
 for (const project of projects) {
   assert.ok(industries[project.category], project.category);
@@ -52,9 +52,6 @@ for (const lang of languages) {
   const notice = readFileSync('dist' + legalRoute + 'index.html', 'utf8');
   const t = translate(lang);
   assert.equal((html.match(/<article class="project" /g) || []).length, projects.length);
-  const partners = html.match(/<section\b[^>]*id="partenaires"[^>]*>[\s\S]*?<\/section>/)?.[0];
-  assert.ok(partners?.includes('href="https://www.eonovastudios.com/"') && partners.includes('EON NOVA Studios'));
-  assert.doesNotMatch(html.replace(partners, ''), /eon.?nova/i);
   assert.equal((html.match(/<a class="link" data-project-link /g) || []).length, projects.filter(project => project.available !== false).length);
   assert.ok(html.includes('id="project-search"') && html.includes(t(portfolioCopy.search)));
   assert.equal((html.match(/<button type="button" data-filter="/g) || []).length, Object.keys(industries).length + 1);

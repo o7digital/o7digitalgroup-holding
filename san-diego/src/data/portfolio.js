@@ -16,6 +16,7 @@ export const industries = {
   artsCulture: 'Arts et culture|Arts and culture|Arte y cultura',
   healthWellness: 'Santé et bien-être|Health and wellness|Salud y bienestar',
   realEstate: 'Immobilier|Real estate|Bienes raíces',
+  studio: 'Studio créatif|Creative studio|Estudio creativo',
   hospitality: 'Hôtellerie|Hospitality|Hotelería',
   corporate: 'Entreprises|Corporate|Empresas',
   legal: 'Cabinets d’avocats|Law firms|Despachos de abogados',
@@ -58,6 +59,13 @@ export const projects = [
     "url": "https://lcinmobiliaria.com.mx/",
     "category": "realEstate",
     "image": "/portfolio/lc-inmobiliaria.webp"
+  },
+  {
+    "id": "eon-nova-studios",
+    "title": "EON NOVA Studios",
+    "url": "https://www.eonovastudios.com/",
+    "category": "studio",
+    "image": "/portfolio/eon-nova-studios.webp"
   },
   {
     "id": "business-suites-sg",
