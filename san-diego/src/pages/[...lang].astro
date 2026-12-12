@@ -1,0 +1,170 @@
+---
+import Brand from '../components/Brand.astro';
+import LegalNotice from '../components/LegalNotice.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Slider from '../components/Slider.astro';
+import Contact from '../components/Contact.astro';
+import { languages, translate, labels, copy, regions, landmarks, services, products, icons, email, features } from '../data/catalogue';
+import { legal, pagePath } from '../data/legal';
+import { olivia } from '../data/olivia';
+import { portfolioCopy } from '../data/portfolio';
+import '../styles/main.css';
+import client from '../client.js?raw';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => ['home', 'legal'].map(page => ({
+    params: { lang: pagePath(lang, page).slice(1, -1) || undefined },
+    props: { lang, page },
+  })));
+}
+const { lang, page } = Astro.props;
+const t=translate(lang);
+const isLegal = page === 'legal';
+const homePath = pagePath(lang);
+const brandHref = isLegal ? homePath : '#top';
+const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy.platform],['realisations',copy.work],['presence',labels.where]];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>o7 Digital Group — {t(isLegal ? legal.title : copy.intro)}</title>
+  <meta name="description" content={t(isLegal ? legal.description : features[0].description)}/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="theme-color" content="#080b0b"/>
+  <link rel="canonical" href={new URL(pagePath(lang, page),Astro.site)}/>
+  {languages.map(code=><link rel="alternate" hreflang={code} href={new URL(pagePath(code, page),Astro.site)}/>)}
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <Brand href={brandHref}/>
+    <nav class="nav" id="links">
+      {menu.map(([id,text])=><a href={(isLegal ? homePath : '') + '#' + id}>{t(text)}</a>)}
+    </nav>
+    <div class="actions">
+      <div class="lang">
+        <button class="langBtn" aria-label={t(labels.language)} aria-expanded="false" aria-controls="langs">
+          {lang.toUpperCase()}
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 4l4.5 4 4.5-4"/></svg>
+        </button>
+        <div hidden id="langs">
+          {languages.map((code,i)=><a lang={code} data-language={code} aria-current={lang===code?'page':undefined} href={pagePath(code, page)}>{['Français','English','Español'][i]}</a>)}
+        </div>
+      </div>
+      <button class="btn primary" data-contact="consulting">{t(copy.contact)}</button>
+      <button id="burger" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg width="26" viewBox="0 0 26 24" stroke="currentColor" stroke-width="2"><path d="M2 5h22M2 12h22M2 19h22"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  {isLegal ? <LegalNotice lang={lang}/> : <>
+  <Slider lang={lang}/>
+  <nav class="geos" aria-label={t(labels.where)}>
+    <div class="wrap clocks">
+      {regions.map(([country,city,zone],i)=>
+        <a class="clock" href={'#zone-'+i}>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={landmarks[i]}/></svg>
+          <div><strong>{t(country)}</strong><small>{t(city)}<b>·</b><time data-zone={zone}></time></small></div>
+        </a>
+      )}
+    </div>
+  </nav>
+  <section class="block" id="groupe">
+    <div class="wrap split group-intro">
+      <div>
+        <p class="eyebrow">{t(copy.group)}</p>
+        <h2>o7 Digital Group<em>.</em></h2>
+        <p class="desc">{t(copy.gIntro)}</p>
+        <button class="btn outline" data-contact="group">{t(copy.gTalk)}</button>
+      </div>
+      <img class="editorial" src="/photos/hero-1.webp" alt="" loading="lazy"/>
+    </div>
+  </section>
+  <section class="block shade" id="expertises">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">o7 Digital Consulting</p>
+        <h2 set:html={t(labels.overview)}/>
+        <p class="desc">{t(copy.eIntro)}</p>
+        <button class="btn outline" data-contact="consulting">{t(copy.talk)}</button>
+        <img class="editorial team" src="/photos/hero-4.webp" alt="" loading="lazy"/>
+      </div>
+      <div>{services.map(([name,body],i)=><details class="item" name="offer" open={i===0}><summary>{t(name)}</summary><p>{t(body)}</p></details>)}</div>
+    </div>
+  </section>
+  <section class="block" id="plateformes">
+    <div class="wrap">
+      <p class="eyebrow">{t(copy.ourPlat)}</p>
+      <div class="head"><h2 set:html={t(copy.pTitle)}/><p class="desc">{t(copy.pIntro)}</p></div>
+      <div class="products">
+        <div class="productlist">
+          {products.map(([name],i)=><button data-product={i} aria-pressed={String(i===0)}>
+            <svg width="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[i]}/></svg>{name}
+          </button>)}
+        </div>
+        <div aria-live="polite">
+          {products.map(([name,category,description,example],i)=>
+            <article class="product" hidden={i!==0}>
+              <p class="type">{t(category)}</p><h3>{name}</h3><p class="desc">{t(description)}</p>
+              <div class="scenario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d={icons[0]}/></svg>{t(example)}</div>
+              <button class="btn outline" data-contact={'product'+i}>{t(copy.demo)}</button>
+            </article>)}
+        </div>
+      </div>
+    </div>
+  </section>
+  <Portfolio lang={lang}/>
+  <section class="block" id="presence">
+    <div class="wrap">
+      <p class="eyebrow">{t(labels.region)}</p><h2>{t(labels.where)}</h2>
+      <div class="locations">
+        {regions.map(([country,city,zone,role,body],i)=>
+          <article class="location" id={'zone-'+i}>
+            <div class="city"><svg viewBox="0 0 64 64" width="56" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={landmarks[i]}/></svg><h3>{t(country)}</h3></div>
+            <strong>{t(role)}</strong>
+            <p>{t(body)}</p>
+            <button class="link" data-contact={i===0?'group':'consulting'} data-country={i}>{t(copy.contact)} · {t(country)}</button>
+          </article>)}
+      </div>
+    </div>
+  </section>
+  <section class="block contact shade">
+    <div class="wrap"><p class="eyebrow">o7 Digital Group</p><h2 set:html={t(copy.cTitle)}/><button class="btn primary" data-contact="consulting">{t(labels.request)}</button></div>
+  </section>
+  </>}
+</main>
+<footer>
+  <div class="wrap">
+    <Brand href={brandHref}/>
+    <p>© 2026 <a href="https://www.o7digitalgroup.com/">o7digitalgroup.com</a></p>
+    <a class="link" href={pagePath(lang, 'legal')} aria-current={isLegal ? 'page' : undefined}>{t(legal.link)}</a>
+    <a class="link" href={'mailto:'+email}>{email}</a>
+    <nav class="footer-social" aria-label={t(labels.social)}>
+      <a href="https://www.facebook.com/o7digital">Facebook</a>
+      <a href="https://www.linkedin.com/company/o7digital/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+{!isLegal && <>
+  <button class="btn primary olivia-launcher" type="button" data-open-olivia aria-label={t(olivia.open)}
+    aria-haspopup="dialog" aria-controls="olivia-panel" aria-expanded="false" hidden>
+    <span aria-hidden="true"></span>{t(olivia.name)}
+  </button>
+  <dialog id="olivia-panel" class="olivia-panel" aria-label={t(olivia.name)}>
+    <iframe title={t(olivia.name)} data-widget-url={`/olivia-widget/${lang}/`}></iframe>
+  </dialog>
+</>}
+<Contact lang={lang}/>
+{!isLegal && <dialog id="zoom" aria-labelledby="projectName">
+  <button class="close" data-close aria-label={t(copy.close)}>✕</button>
+  <img alt=""/>
+  <div class="row">
+    <strong id="projectName"></strong>
+    <a class="link" id="project-site" target="_blank" rel="noopener noreferrer">{t(portfolioCopy.visit)}</a>
+    <button class="link" data-contact="consulting">{t(copy.visit)}</button>
+  </div>
+</dialog>}
+<script is:inline set:html={client}></script>
+</body></html>

@@ -1,0 +1,32 @@
+---
+import {email,labels,copy,translate,products,regions} from '../data/catalogue';
+const t=translate(Astro.props.lang);
+---
+<dialog id="contact" aria-labelledby="formTitle">
+  <button class="close" data-close aria-label={t(copy.close)}>✕</button>
+  <p class="eyebrow">o7 Digital Group</p>
+  <h2 id="formTitle">{t(copy.talk)}</h2>
+  <form>
+    <label>{t(copy.subject)}
+      <select id="subject">
+        <option value="consulting">{t(copy.consulting)}</option>
+        <option value="migration">{t(labels.migration)}</option>
+        <option value="infra">{t(labels.infra)}</option>
+        {products.map(([name],i)=><option value={'product'+i}>{t(copy.demo)} · {name}</option>)}
+        <option value="group">{t(copy.partnership)}</option>
+      </select>
+    </label>
+    <label>{t(labels.country)}
+      <select id="country" required>
+        <option value="">{t(labels.select)}</option>
+        {regions.map(([name,city],i)=><option value={i}>{t(name)}{i===0?' · '+t(city):''}</option>)}
+        <option value="other">{t(labels.other)}</option>
+      </select>
+    </label>
+    <label>{t(copy.name)}<input id="name" required autocomplete="name" maxlength="90" /></label>
+    <label>{t(copy.message)}<textarea required id="message" rows="3" maxlength="1200"></textarea></label>
+    <p class="hint">{t(copy.hint)}</p><a id="address" class="link" href={'mailto:'+email}>{email}</a>
+    <div class="row"><button type="submit" class="btn primary">{t(copy.compose)}</button><button type="button" class="link" id="copy">{t(copy.copy)}</button></div>
+    <span role="status" id="status" data-success={t(copy.copied)} data-manual={t(copy.manual)}></span>
+  </form>
+</dialog>

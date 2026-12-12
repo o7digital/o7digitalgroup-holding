@@ -1,0 +1,29 @@
+---
+import {features, translate, labels} from '../data/catalogue';
+const t = translate(Astro.props.lang);
+---
+<section class="slider" aria-label={t(labels.highlights)} data-carousel>
+  <div class="frames">
+    {features.map((slide,i) => (
+      <article class:list={['frame',slide.key,{'current':i===0}]} inert={i!==0} aria-hidden={String(i!==0)}>
+        <img class="backdrop" src={'/photos/'+slide.image+'.webp'} alt="" fetchpriority={i===0?'high':'low'} style={{objectPosition:slide.position}}/>
+        <div class="wrap message">
+          <p class="eyebrow">{t(slide.line)}</p>
+          {i===0?<h1 set:html={t(slide.title)} />:<h2 set:html={t(slide.title)} />}
+          <p class="lead">{t(slide.description)}</p>
+          {slide.target ? <a class="btn primary" href={slide.target}>{t(slide.cta)}</a>:<button class="btn primary" data-contact={slide.subject}>{t(slide.cta)}</button>}
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="wrap controls">
+    <div class="steps">{features.map((slide,i)=>
+      <button data-step={i} aria-label={t(slide.label)} aria-pressed={String(i===0)}><i></i><span>{t(slide.label)}</span></button>
+    )}</div>
+    <div class="transport">
+      <button aria-label={t(labels.previous)} data-prev><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button aria-label={t(labels.stop)} data-stop={t(labels.stop)} data-play={t(labels.play)}><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 5l12 7-12 7z"/></svg></button>
+      <button aria-label={t(labels.next)} data-next><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>

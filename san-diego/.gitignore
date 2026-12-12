@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.env*
+.DS_Store
+o7_Digital_Group_San_Diego.html

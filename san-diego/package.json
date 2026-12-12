@@ -1,0 +1,23 @@
+{
+  "name": "o7-digital-group",
+  "version": "3.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "vite preview --config vite.preview.mjs",
+    "check": "npm run build && node verify.mjs",
+    "mockup": "npm run check && node portable.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "astro": "5.18.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

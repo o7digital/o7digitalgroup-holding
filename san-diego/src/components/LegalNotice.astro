@@ -1,0 +1,52 @@
+---
+import { email, translate } from '../data/catalogue';
+import { legal, legalIdentity } from '../data/legal';
+
+const t = translate(Astro.props.lang);
+const mailto = `mailto:${email}`;
+---
+<article class="wrap legal">
+  <h1>{t(legal.title)}</h1>
+
+  <section>
+    <h2>{t(legal.publisher)}</h2>
+    <p class="legal-publisher">{legalIdentity.publisher}</p>
+    <dl>
+      <div>
+        <dt>SIREN</dt>
+        <dd>{legalIdentity.siren}</dd>
+      </div>
+      <div>
+        <dt>SIRET</dt>
+        <dd>{legalIdentity.siret}</dd>
+      </div>
+      <div>
+        <dt>{t(legal.address)}</dt>
+        <dd>{legalIdentity.address}, {t(legal.france)}</dd>
+      </div>
+      <div>
+        <dt>{t(legal.director)}</dt>
+        <dd>{legalIdentity.director}</dd>
+      </div>
+      <div>
+        <dt>{t(legal.contact)}</dt>
+        <dd><a class="link" href={mailto}>{email}</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>{t(legal.hosting)}</h2>
+    <p>{t(legal.hostingText)} {legalIdentity.host}</p>
+    <p>{legalIdentity.hostAddress}, {t(legal.unitedStates)}</p>
+    <p><a class="link" href={legalIdentity.hostPrivacy}>{t(legal.hostPrivacy)}</a></p>
+  </section>
+
+  <section>
+    <h2>{t(legal.privacy)}</h2>
+    <p>{t(legal.draft)}</p>
+    <p>{t(legal.processing)}</p>
+    <p>{t(legal.chat)}</p>
+    <p>{t(legal.rights)} <a class="link" href={mailto}>{email}</a>.</p>
+  </section>
+</article>

@@ -1,0 +1,55 @@
+---
+import { translate } from '../data/catalogue';
+import { industries, portfolioCopy, projects } from '../data/portfolio';
+
+const t = translate(Astro.props.lang);
+const counts = new Map();
+for (const { category } of projects) {
+  counts.set(category, (counts.get(category) ?? 0) + 1);
+}
+const filters = [
+  ['all', portfolioCopy.all, projects.length],
+  ...Array.from(counts, ([category, count]) => [category, industries[category], count]),
+];
+---
+<section class="block shade" id="realisations">
+  <div class="wrap">
+    <h2 set:html={t(portfolioCopy.title)}/>
+    <div class="portfolio-search">
+      <label for="project-search">{t(portfolioCopy.search)}</label>
+      <input id="project-search" type="search" placeholder={t(portfolioCopy.placeholder)} aria-controls="project-gallery"/>
+    </div>
+    <div class="tabs portfolio-filters" role="group" aria-label={t(portfolioCopy.filter)}>
+      {filters.map(([category, label, count]) => (
+        <button type="button" data-filter={category} aria-pressed={String(category === 'all')} aria-controls="project-gallery">
+          {t(label)} <span>{count}</span>
+        </button>
+      ))}
+    </div>
+    <p id="project-count" class="project-count" role="status" data-one={t(portfolioCopy.singular)} data-many={t(portfolioCopy.plural)}>
+      {t(portfolioCopy.plural).replace('#', String(projects.length))}
+    </p>
+    <p id="project-empty" class="desc" hidden>{t(portfolioCopy.empty)}</p>
+    <div class="gallery" id="project-gallery">
+      {projects.map(({ id, title, category, url, image, available = true }) => {
+        const industry = t(industries[category]);
+        const domain = new URL(url).hostname.replace(/^www\./, '');
+        return (
+          <article class="project" data-category={category} data-search={`${title} ${industry} ${domain} ${id}`}>
+            <button class="shot" type="button" data-project-preview aria-label={`${t(portfolioCopy.preview)} ${title}`}>
+              <img width="1200" height="750" src={image} alt="" loading="lazy" decoding="async"/>
+            </button>
+            <div class="project-body">
+              <small>{industry}</small>
+              <h3>{title}</h3>
+              {available
+                ? <a class="link" data-project-link href={url} target="_blank" rel="noopener noreferrer"
+                    aria-label={`${t(portfolioCopy.visit)} · ${title}`}>{t(portfolioCopy.visit)}</a>
+                : <small>{t(portfolioCopy.unavailable)}</small>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

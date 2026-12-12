@@ -1,0 +1,68 @@
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { regions, features, products, services, email, languages, translate } from './src/data/catalogue.js';
+import { legal, legalIdentity, pagePath } from './src/data/legal.js';
+import { olivia } from './src/data/olivia.js';
+import { industries, portfolioCopy, projects } from './src/data/portfolio.js';
+
+assert.deepEqual([regions.length, features.length, projects.length, products.length, services.length],[4,5,54,6,9]);
+assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
+for (const project of projects) {
+  assert.ok(industries[project.category], project.category);
+  assert.ok(existsSync('dist' + project.image), project.image);
+  assert.equal(new URL(project.url).protocol, 'https:');
+}
+assert.equal(email, 'contact@o7digitalgroup.com');
+assert.equal(regions[0][1],'San Diego');
+assert.equal(regions[0][2],'America/Los_Angeles');
+const clock = new Intl.DateTimeFormat('fr-FR', {timeZone:regions[0][2], hour:'2-digit', minute:'2-digit',hourCycle:'h23'});
+assert.equal(clock.format(new Date('2026-01-15T18:00:00Z')), '10:00');
+assert.equal(clock.format(new Date('2026-07-15T18:00:00Z')), '11:00');
+for (const lang of languages) {
+  const route = pagePath(lang);
+  const html=readFileSync('dist'+route+'index.html','utf8');
+  assert.ok(html.includes('<html lang="'+lang+'"'));
+  assert.ok(html.includes('rel="canonical" href="https://www.o7digitalgroup.com'+route+'"'));
+  assert.ok(html.includes('noindex,nofollow'));
+  assert.doesNotMatch(html,/New[ _]York|o7digital\.com|@gmail\.com/i);
+  assert.ok(html.includes('San Diego<') && html.includes('data-zone="America/Los_Angeles"'));
+  assert.ok(html.includes(lang==='fr'?'San Diego, Californie':'San Diego, California'));
+  assert.match(html,/<option value="0">[^<]+San Diego<\/option>/);
+  assert.deepEqual([...new Set([...html.matchAll(/mailto:([^"?]+)/g)].map(m=>m[1]))],[email]);
+  assert.equal((html.match(/class="frame /g)||[]).length,5);
+  assert.equal((html.match(/class="clock"/g)||[]).length,4);
+  assert.equal((html.match(/class="location"/g)||[]).length,4);
+  for(const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="'+id+'"'),id);
+  for(const [,file] of html.matchAll(/src="(\/[^"]+)"/g)) assert.ok(existsSync('dist'+file),file);
+  console.log('OK',lang,route);
+
+  const legalRoute = pagePath(lang, 'legal');
+  const notice = readFileSync('dist' + legalRoute + 'index.html', 'utf8');
+  const t = translate(lang);
+  assert.equal((html.match(/<article class="project" /g) || []).length, projects.length);
+  assert.equal((html.match(/<a class="link" data-project-link /g) || []).length, projects.filter(project => project.available !== false).length);
+  assert.ok(html.includes('id="project-search"') && html.includes(t(portfolioCopy.search)));
+  assert.equal((html.match(/<button type="button" data-filter="/g) || []).length, Object.keys(industries).length + 1);
+  for (const page of [html, notice]) {
+    assert.ok(page.includes('href="https://www.facebook.com/o7digital"'), 'Facebook');
+    assert.ok(page.includes('href="https://www.linkedin.com/company/o7digital/"'), 'LinkedIn');
+  }
+  const widgetRoute = '/olivia-widget/' + lang + '/';
+  const widget = readFileSync('dist' + widgetRoute + 'index.html', 'utf8');
+  assert.ok(html.includes('data-widget-url="' + widgetRoute + '"'));
+  assert.ok(widget.includes('<html lang="' + lang + '"') && widget.includes(t(olivia.welcome)));
+  assert.ok(widget.includes('href="' + legalRoute + '"'));
+  assert.ok(html.includes('href="' + legalRoute + '">' + t(legal.link)));
+  assert.ok(notice.includes('<html lang="' + lang + '"'));
+  assert.ok(notice.includes('<h1>' + t(legal.title) + '</h1>'));
+  assert.ok(notice.includes('rel="canonical" href="https://www.o7digitalgroup.com' + legalRoute + '"'));
+  assert.ok(notice.includes('noindex,nofollow'));
+  assert.ok(notice.includes(legalIdentity.siret) && notice.includes(legalIdentity.publisher));
+  assert.ok(notice.includes('href="' + route + '#presence"'));
+  for (const otherLang of languages) {
+    assert.ok(notice.includes('hreflang="' + otherLang + '" href="https://www.o7digitalgroup.com' + pagePath(otherLang, 'legal') + '"'));
+  }
+  assert.deepEqual([...new Set([...notice.matchAll(/mailto:([^"?]+)/g)].map(m => m[1]))], [email]);
+  console.log('OK', lang, legalRoute);
+}
+console.log('San Diego · PST / PDT OK');

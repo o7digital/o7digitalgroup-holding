@@ -1,0 +1,96 @@
+@font-face {
+  font-family: Manrope;
+  src: url(/man-sub.ttf) format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  background: #101515;
+  color: #f4f5ef;
+  color-scheme: dark;
+  font-family: Manrope, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: #d7ff63; }
+:focus-visible { outline: 2px solid #d7ff63; outline-offset: 3px; }
+
+.olivia-chat {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+}
+.olivia-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #080b0b;
+  border-bottom: 1px solid #fff3;
+}
+.olivia-chat-header h1 { font-size: 1.11rem; font-weight: 750; }
+.olivia-chat-mark, .olivia-chat-close, .olivia-composer button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 6px;
+}
+.olivia-chat-mark { background: #d7ff63; color: #080b0b; }
+.olivia-chat-close {
+  margin-left: auto;
+  border: 1px solid #fff3;
+  background: transparent;
+  color: #f4f5ef;
+}
+.olivia-chat-close:hover { border-color: #d7ff63; color: #d7ff63; }
+.olivia-chat-log {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.olivia-message { display: flex; }
+.olivia-message--user { justify-content: flex-end; }
+.olivia-message p {
+  max-width: 88%;
+  padding: 11px 14px;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  background: #080b0b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.olivia-message--user p { background: #d7ff63; color: #080b0b; }
+.olivia-message--user a { color: #080b0b; }
+.olivia-chat-controls {
+  padding: 13px 16px 16px;
+  background: #080b0b;
+  border-top: 1px solid #fff3;
+}
+.olivia-consent { margin-bottom: 12px; font-size: .79rem; line-height: 1.55; }
+.olivia-consent label { display: flex; align-items: flex-start; gap: 8px; }
+.olivia-consent input { flex-shrink: 0; margin: .22em 0 0; accent-color: #d7ff63; }
+.olivia-consent a { display: inline-block; margin-left: 21px; }
+.olivia-composer { display: flex; gap: 8px; }
+.olivia-composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #fff3;
+  border-radius: 6px;
+  background: #101515;
+  color: #f4f5ef;
+  font-size: 1rem;
+}
+.olivia-composer button { border: 0; background: #d7ff63; color: #080b0b; }
+.olivia-composer button:disabled { opacity: .4; cursor: default; }
+.olivia-error { margin-bottom: 9px; font-size: .84rem; color: #f4f5ef; }

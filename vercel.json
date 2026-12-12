@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "buildCommand": "npm --prefix san-diego run check",
+  "outputDirectory": "san-diego/dist",
   "redirects": [
     {
       "source": "/fr/:path*",
@@ -10,5 +10,6 @@
       "permanent": true
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": true,
+  "installCommand": "npm --prefix san-diego ci"
 }

@@ -1,0 +1,25 @@
+---
+import O7Widget from '../../components/olivia/O7Widget.jsx';
+import { languages, translate } from '../../data/catalogue';
+import { olivia } from '../../data/olivia';
+import '../../styles/olivia.css';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { locale: lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props;
+const t = translate(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="robots" content="noindex,nofollow"/>
+    <title>{t(olivia.name)} · o7 Digital Group</title>
+  </head>
+  <body>
+    <O7Widget lang={lang} client:load/>
+  </body>
+</html>
