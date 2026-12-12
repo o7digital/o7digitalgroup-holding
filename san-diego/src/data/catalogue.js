@@ -17,7 +17,7 @@ subject:'Objet de votre demande|What can we help with?|Tema de tu consulta',name
 compose:'Préparer l’e-mail|Compose email|Preparar correo',copy:'Copier le texte|Copy text|Copiar texto',copied:'Texte copié.|Text copied.|Texto copiado.',manual:'Sélectionnez le texte pour le copier.|Select the text to copy it.|Selecciona el texto para copiarlo.',
 close:'Fermer|Close|Cerrar',consulting:'Projet digital ou conseil|Digital project or consulting|Proyecto digital o consultoría',partnership:'Partenariat avec le groupe|Group partnership|Alianza con el grupo'}
 export const services=[
-['Développement web et e-commerce|Web development and e-commerce|Desarrollo web y comercio electrónico','Nous créons des sites multilingues et des boutiques avec Astro, React et Next.js. Pour une migration depuis WordPress, nous reprenons les contenus et redirigeons chaque ancienne adresse vers sa nouvelle page.|We build multilingual websites and online stores using Astro, React and Next.js. When moving from WordPress, we migrate the content and redirect old addresses to their new pages.|Creamos sitios multilingües y tiendas en línea con Astro, React y Next.js. Al migrar desde WordPress, trasladamos el contenido y redirigimos las URL anteriores a sus nuevas páginas.'],
+['Développement web et e-commerce|Web development and e-commerce|Desarrollo web y comercio electrónico','Nous créons des sites multilingues et des boutiques avec Astro, React et Next.js. Pour une migration vers Astro depuis tout framework, nous reprenons les contenus et redirigeons chaque ancienne adresse vers sa nouvelle page.|We build multilingual websites and online stores using Astro, React and Next.js. When moving to Astro from any framework, we migrate the content and redirect old addresses to their new pages.|Creamos sitios multilingües y tiendas en línea con Astro, React y Next.js. Al migrar a Astro desde cualquier framework, trasladamos el contenido y redirigimos las URL anteriores a sus nuevas páginas.'],
 ['SEO technique et international|Technical and international SEO|SEO técnico e internacional','Nous vérifions les pages que Google peut indexer, les performances mobiles et les liens entre les versions linguistiques. Nous suivons ensuite les recherches qui génèrent des demandes sur chaque marché.|We check which pages Google can index, mobile performance and links across languages. We then track which searches generate inquiries in each market.|Revisamos las páginas que Google puede indexar, el rendimiento móvil y los enlaces entre idiomas. Después medimos qué búsquedas generan consultas en cada mercado.'],
 ['IA et automatisation|AI and automation|IA y automatización','Nous connectons des assistants à vos données pour qualifier les demandes, retrouver un document ou préparer une réponse que votre équipe peut valider.|We connect assistants to your data to qualify inquiries, find documents and draft replies for your team to review.|Conectamos asistentes con tus datos para calificar prospectos, encontrar documentos o preparar respuestas para que tu equipo las revise.'],
 ['CMS headless et applications métier|Headless CMS and business applications|CMS headless y aplicaciones empresariales','Nous définissons les rôles et les étapes de publication dans votre CMS, puis relions le site à votre CRM, à vos formulaires et à vos bases de données via des API.|We configure roles and publishing workflows in your CMS, then use APIs to connect your website to forms, databases and your CRM.|Configuramos roles y flujos de publicación en tu CMS y conectamos el sitio a tu CRM, tus formularios y bases de datos mediante API.'],
@@ -62,7 +62,7 @@ export const labels = {
   play:'Relancer le défilement|Play slideshow|Reanudar presentación',
   highlights:'À la une|Highlights|Destacados',
   select:'Sélectionner un pays|Choose a country|Elige un país',
-  migration:'Migration WordPress vers Astro|WordPress to Astro migration|Migración de WordPress a Astro',
+  migration:'Migration de tout framework à Astro|Migration from any framework to Astro|Migración de cualquier framework a Astro',
   infra:'Infrastructure et infogérance|Managed IT and infrastructure|Infraestructura y servicios administrados'
 };
 export const features = [
@@ -83,7 +83,7 @@ export const features = [
   {
     key:'migration', image:'hero-3', position:'54% 50%',
     label:'Migration Astro|Astro migration|Migración a Astro',line:'o7 Digital Consulting',
-    title:'Migration WordPress<br><em>vers Astro.</em>|From WordPress<br><em>to Astro.</em>|De WordPress<br><em>a Astro.</em>',
+    title:'De tout framework<br><em>à Astro.</em>|From any framework<br><em>to Astro.</em>|De cualquier framework<br><em>a Astro.</em>',
     description:'Nous migrons vos contenus, redirigeons les anciennes pages et suivons leur indexation pour préserver votre visibilité sur Google.|We move your content, redirect old pages and track indexing to protect your visibility in search.|Migramos tu contenido, redirigimos las páginas anteriores y revisamos su indexación para mantener tu visibilidad en Google.',
     cta:'Migrer mon site|Migrate my website|Migrar mi sitio',subject:'migration'
   },
