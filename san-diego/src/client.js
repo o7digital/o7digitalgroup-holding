@@ -1,6 +1,10 @@
 (() => {
   const $ = s => document.querySelector(s);
   const all = s => Array.from(document.querySelectorAll(s));
+  const analyticsConsent = $('#analytics-consent');
+  if (analyticsConsent && ['http:', 'https:'].includes(location.protocol)) {
+    initAnalyticsConsent(analyticsConsent);
+  }
   const slider = $('.slider');
   if (slider) initCarousel(slider);
 
@@ -20,6 +24,83 @@
         panel.close();
       }
     });
+  }
+
+  function initAnalyticsConsent(panel) {
+    const preferences = $('#analytics-preferences');
+    const preferenceKey = 'o7:analytics-consent';
+    const preferenceDuration = 180 * 24 * 60 * 60 * 1000;
+    let tagLoaded = false;
+
+    function readPreference() {
+      try {
+        const preference = JSON.parse(localStorage.getItem(preferenceKey));
+        return preference?.expiresAt > Date.now() ? preference.choice : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function loadTag() {
+      if (tagLoaded) return;
+      tagLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(panel.dataset.gtmId);
+      document.head.append(script);
+    }
+
+    function togglePanel(open) {
+      panel.hidden = !open;
+      preferences.setAttribute('aria-expanded', String(open));
+    }
+
+    function syncPreference(choice) {
+      togglePanel(choice === null);
+      if (choice === 'granted') loadTag();
+      else if (tagLoaded) {
+        window['ga-disable-' + panel.dataset.measurementId] = true;
+        location.reload();
+      }
+    }
+
+    preferences.hidden = false;
+    preferences.addEventListener('click', () => {
+      togglePanel(panel.hidden);
+      if (!panel.hidden) panel.querySelector('button').focus();
+    });
+    panel.querySelectorAll('[data-analytics-choice]').forEach(button => {
+      button.addEventListener('click', () => {
+        const { analyticsChoice: choice } = button.dataset;
+        try {
+          localStorage.setItem(preferenceKey, JSON.stringify({
+            choice,
+            expiresAt: Date.now() + preferenceDuration,
+          }));
+        } catch {
+          // Apply the choice for this page if persistent storage is unavailable.
+        }
+        syncPreference(choice);
+      });
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === preferenceKey || event.key === null) syncPreference(readPreference());
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) syncPreference(readPreference());
+    });
+    syncPreference(readPreference());
   }
 
   function initCarousel(slider) {

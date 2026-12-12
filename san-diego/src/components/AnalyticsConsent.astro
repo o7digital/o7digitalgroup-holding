@@ -1,0 +1,60 @@
+---
+import { translate } from '../data/catalogue';
+
+const t = translate(Astro.props.lang);
+const scope = 'Google Analytics utilise des cookies pour mesurer la fréquentation du site.|Google Analytics uses cookies to measure how visitors use this site.|Google Analytics utiliza cookies para medir el uso de este sitio.';
+const googlePrivacy = 'Comment Google utilise ces données|How Google uses this data|Cómo usa Google estos datos';
+---
+<section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-consent-title"
+  data-gtm-id="GTM-PH3TZ7HL" data-measurement-id="G-LC3GZCFJSB" hidden>
+  <h2 id="analytics-consent-title">{t('Cookies de mesure d’audience|Analytics cookies|Cookies de medición')}</h2>
+  <p>
+    {t(scope)}{' '}
+    <a class="link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t(googlePrivacy)}</a>
+  </p>
+  <div class="analytics-actions">
+    <button class="btn outline" type="button" data-analytics-choice="denied">{t('Refuser|Decline|Rechazar')}</button>
+    <button class="btn outline" type="button" data-analytics-choice="granted">{t('Accepter|Accept|Aceptar')}</button>
+  </div>
+</section>
+
+<style>
+  .analytics-consent {
+    position: fixed;
+    z-index: 20;
+    bottom: 16px;
+    left: var(--inset);
+    width: min(420px, 100% - 2 * var(--inset));
+    padding: clamp(16px, 3vw, 24px);
+    background: #101515;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 14px 42px #0008;
+  }
+
+  .analytics-consent h2 {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    letter-spacing: -0.025em;
+  }
+
+  .analytics-consent p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .analytics-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .analytics-actions .btn {
+    min-height: 44px;
+    width: 100%;
+    padding-inline: 12px;
+  }
+</style>

@@ -58,6 +58,9 @@ for (const lang of languages) {
   for (const page of [html, notice]) {
     assert.ok(page.includes('href="https://www.facebook.com/o7digital"'), 'Facebook');
     assert.ok(page.includes('href="https://www.linkedin.com/company/o7digital/"'), 'LinkedIn');
+    assert.ok(page.includes('data-gtm-id="GTM-PH3TZ7HL"'));
+    assert.ok(page.includes('aria-controls="analytics-consent"'));
+    assert.doesNotMatch(page, /<(?:script|iframe)\b[^>]*src="https:\/\/www\.googletagmanager\.com\//);
   }
   const widgetRoute = '/olivia-widget/' + lang + '/';
   const widget = readFileSync('dist' + widgetRoute + 'index.html', 'utf8');
