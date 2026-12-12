@@ -29,8 +29,11 @@ export const legal = {
   developedBy: 'Site développé par|Website developed by|Sitio desarrollado por',
   privacy: 'Données personnelles – Politique RGPD|Personal data – GDPR policy|Datos personales – Política RGPD',
   collected: 'Données collectées|Data collected|Datos recopilados',
-  draft: 'Le formulaire prépare un brouillon dans votre logiciel de messagerie. Vous décidez de l’envoyer après l’avoir relu.|The contact form prepares a draft in your email app for you to review and send.|El formulario prepara un borrador en tu aplicación de correo para que puedas revisarlo y enviarlo.',
-  processing: 'Si vous envoyez le message, O7 Digital Consulting SASU utilise votre adresse e-mail, votre nom, le pays et le motif choisis ainsi que le contenu du message pour répondre à votre demande.|If you send the message, O7 Digital Consulting SASU uses your email address, name, selected country and topic, and the contents of your message to respond to your request.|Si envías el mensaje, O7 Digital Consulting SASU utiliza tu dirección de correo electrónico, tu nombre, el país y el motivo seleccionados y el contenido del mensaje para responder a tu solicitud.',
+  processing: [
+    'Le formulaire transmet votre demande via Formspree. O7 Digital Consulting SASU utilise votre nom, votre adresse e-mail, votre numéro de téléphone si vous le renseignez, le pays et le motif choisis ainsi que votre message pour vous répondre.',
+    'The form sends your inquiry through Formspree. O7 Digital Consulting SASU uses your name, email address, phone number if you provide it, selected country and topic, and message to reply.',
+    'El formulario envía tu consulta a través de Formspree. O7 Digital Consulting SASU utiliza tu nombre, correo electrónico, teléfono si lo indicas, país, motivo y mensaje para responderte.',
+  ].join('|'),
   technicalData: 'L’hébergeur peut traiter l’adresse IP et les données techniques nécessaires au fonctionnement du site.|The hosting provider may process IP addresses and technical data needed to operate the site.|El proveedor de alojamiento puede tratar la dirección IP y los datos técnicos necesarios para el funcionamiento del sitio.',
   rightsTitle: 'Droits des utilisateurs|Your rights|Tus derechos',
   rights: [
@@ -41,6 +44,8 @@ export const legal = {
   responseTime: 'Une réponse vous sera apportée sous 30 jours.|We will respond within 30 days.|Te responderemos en un plazo de 30 días.',
   transfersTitle: 'Transferts hors UE|Transfers outside the EU|Transferencias fuera de la UE',
   transfers: 'Vercel, l’hébergeur du site, est établi aux États-Unis. Les garanties relatives aux transferts internationaux sont décrites dans la politique de confidentialité de l’hébergeur.|Vercel, the hosting provider, is based in the United States. Its privacy notice describes safeguards for international transfers.|Vercel, el proveedor de alojamiento, está establecido en Estados Unidos. Su política de privacidad describe las garantías aplicables a las transferencias internacionales.',
+  formspreeTransfers: 'Formspree peut traiter les demandes de contact aux États-Unis.|Formspree may process contact inquiries in the United States.|Formspree puede tratar las solicitudes de contacto en Estados Unidos.',
+  formspreePrivacy: 'Politique de confidentialité de Formspree|Formspree’s privacy policy|Política de privacidad de Formspree',
   chat: 'Dans l’aperçu local, si vous utilisez le chat, votre message et les derniers échanges sont transmis à Olivia IA pour répondre à votre question. Votre acceptation de l’avis de confidentialité est conservée dans votre navigateur pour la durée de l’onglet.|In the local preview, if you use the chat, your message and recent exchanges are sent to Olivia AI to answer your question. Your acceptance of the privacy notice is kept in your browser for the life of the tab.|En la vista previa local, si usas el chat, tu mensaje y los últimos intercambios se envían a Olivia IA para responder a tu pregunta. Tu aceptación del aviso de privacidad se conserva en el navegador mientras la pestaña esté abierta.',
 };
 
@@ -79,9 +84,9 @@ export const legalProcessingSections = [
     'Responder a las solicitudes de contacto, establecer una relación comercial o informativa, asegurar el funcionamiento técnico del sitio y cumplir las obligaciones legales de conservación. Los datos personales nunca se revenden.',
   ].join('|')],
   ['Destinataires des données|Recipients|Destinatarios de los datos', [
-    'O7 Digital Consulting et les prestataires nécessaires, dont Vercel pour l’hébergement et Olivia IA lorsque le chat est utilisé dans l’aperçu local.',
-    'O7 Digital Consulting and service providers needed to operate the site, including Vercel for hosting and Olivia AI if you use chat in the local preview.',
-    'O7 Digital Consulting y los proveedores necesarios, entre ellos Vercel para el alojamiento y Olivia IA cuando se usa el chat en la vista previa local.',
+    'O7 Digital Consulting et les prestataires nécessaires, dont Vercel pour l’hébergement, Formspree pour le formulaire de contact et Olivia IA lorsque le chat est utilisé dans l’aperçu local.',
+    'O7 Digital Consulting and service providers needed to operate the site, including Vercel for hosting, Formspree for the contact form, and Olivia AI if you use chat in the local preview.',
+    'O7 Digital Consulting y los proveedores necesarios, entre ellos Vercel para el alojamiento, Formspree para el formulario de contacto y Olivia IA cuando se usa el chat en la vista previa local.',
   ].join('|')],
   ['Durée de conservation|Retention periods|Plazos de conservación', [
     'Demandes de contact : 12 mois. Prospects et clients : 3 ans. Données comptables : 10 ans. Le choix lié au chat est conservé pour la durée de l’onglet.',

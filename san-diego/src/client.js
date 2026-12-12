@@ -130,6 +130,7 @@
       $('#zoom').showModal();
     });
   }
+  const contactForm = $('#contact-form');
   function menus(which){
     $('#links').classList.toggle('show',which==='nav');
     $('#burger').setAttribute('aria-expanded',String(which==='nav'));
@@ -142,14 +143,17 @@
     if(hit('#burger'))return menus($('#links').classList.contains('show')?'':'nav');
     if(hit('.langBtn'))return menus($('#langs').hidden?'lang':'');
     menus();
-    const btn=hit('[data-contact]');
-    if(btn){
+    const contactLink = hit('[data-contact]');
+    if (contactLink && contactForm) {
       const zoom = $('#zoom');
       if (zoom?.open) zoom.close();
-      $('#subject').value=btn.dataset.contact;
-      $('#country').value=btn.dataset.country??'';
-      $('#status').replaceChildren();
-      $('#contact').showModal();
+      const subject = Array.from(contactForm.elements.subject.options)
+        .find(option => option.dataset.key === contactLink.dataset.contact);
+      const country = Array.from(contactForm.elements.country.options)
+        .find(option => option.dataset.key && option.dataset.key === contactLink.dataset.country);
+      if (subject) contactForm.elements.subject.value = subject.value;
+      if (country) contactForm.elements.country.value = country.value;
+      $('#contact-title').focus({ preventScroll: true });
     }
     if(hit('[data-close]'))hit('dialog').close();
     if(e.target.tagName==='DIALOG'){
@@ -157,23 +161,54 @@
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
     }
   });
-  const subject=()=>$('#subject').selectedOptions[0].textContent+' · '+$('#country').selectedOptions[0].textContent;
-  const body=()=>$('#message').value.trim()+'\n\n'+$('#name').value.trim();
-  $('#name').oninput=()=>$('#name').setCustomValidity($('#name').value.trim()?'':$('#name').parentNode.textContent.trim());
-  $('#message').oninput=()=>$('#message').setCustomValidity($('#message').value.trim()?'':$('#message').parentNode.textContent.trim());
-  $('form').oninput=()=>$('#status').replaceChildren();
-  $('form').onsubmit=e=>{
-    e.preventDefault();
-    location.href=$('#address').href+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
-  };
-  $('#copy').onclick=async()=>{
-    if(!$('form').reportValidity())return;
-    const msg=$('#address').textContent+'\n'+subject()+'\n\n'+body();
-    const status=$('#status');
-    try{await navigator.clipboard.writeText(msg);status.textContent=status.dataset.success}
-    catch(e){
-      const area=document.createElement('textarea');
-      area.readOnly=true;area.value=msg;status.textContent=status.dataset.manual;status.append(area);area.select();
-    }
-  };
+  if (contactForm) {
+    const submit = contactForm.querySelector('[type="submit"]');
+    const submitLabel = submit.textContent;
+    const status = contactForm.querySelector('[role="status"]');
+
+    contactForm.addEventListener('input', () => {
+      status.textContent = '';
+      for (const field of [contactForm.elements.name, contactForm.elements.message]) {
+        const needsText = field.value && !field.value.trim();
+        field.setCustomValidity(needsText ? field.labels[0].textContent.trim() : '');
+      }
+    });
+
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+
+      submit.disabled = true;
+      submit.textContent = submit.dataset.sending;
+      status.textContent = '';
+
+      const data = new FormData(contactForm);
+      for (const name of ['name', 'email', 'phone', 'message']) {
+        data.set(name, data.get(name).trim());
+      }
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+          signal: AbortSignal.timeout(15000),
+        });
+        if (response.ok) {
+          contactForm.reset();
+          status.dataset.state = 'success';
+          status.textContent = status.dataset.success;
+        } else {
+          status.dataset.state = 'error';
+          status.textContent = response.status === 429 ? status.dataset.rateLimit : status.dataset.error;
+        }
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = status.dataset.error;
+      } finally {
+        submit.disabled = false;
+        submit.textContent = submitLabel;
+      }
+    });
+  }
 })();

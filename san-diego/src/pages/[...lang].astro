@@ -22,6 +22,7 @@ const t=translate(lang);
 const isLegal = page === 'legal';
 const homePath = pagePath(lang);
 const brandHref = isLegal ? homePath : '#top';
+const contactHref = isLegal ? homePath + '#contact' : '#contact';
 const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy.platform],['realisations',copy.work],['presence',labels.where]];
 ---
 <!doctype html>
@@ -53,7 +54,7 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
           {languages.map((code,i)=><a lang={code} data-language={code} aria-current={lang===code?'page':undefined} href={pagePath(code, page)}>{['Français','English','Español'][i]}</a>)}
         </div>
       </div>
-      <button class="btn primary" data-contact="consulting">{t(copy.contact)}</button>
+      <a class="btn primary" href={contactHref} data-contact="consulting">{t(copy.contact)}</a>
       <button id="burger" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg width="26" viewBox="0 0 26 24" stroke="currentColor" stroke-width="2"><path d="M2 5h22M2 12h22M2 19h22"/></svg></button>
     </div>
   </div>
@@ -77,7 +78,7 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
         <p class="eyebrow">{t(copy.group)}</p>
         <h2>o7 Digital Group<em>.</em></h2>
         <p class="desc">{t(copy.gIntro)}</p>
-        <button class="btn outline" data-contact="group">{t(copy.gTalk)}</button>
+        <a class="btn outline" href="#contact" data-contact="group">{t(copy.gTalk)}</a>
       </div>
       <img class="editorial" src="/photos/hero-1.webp" alt="" loading="lazy"/>
     </div>
@@ -88,7 +89,7 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
         <p class="eyebrow">o7 Digital Consulting</p>
         <h2 set:html={t(labels.overview)}/>
         <p class="desc">{t(copy.eIntro)}</p>
-        <button class="btn outline" data-contact="consulting">{t(copy.talk)}</button>
+        <a class="btn outline" href="#contact" data-contact="consulting">{t(copy.talk)}</a>
         <img class="editorial team" src="/photos/hero-4.webp" alt="" loading="lazy"/>
       </div>
       <div>{services.map(([name,body],i)=><details class="item" name="offer" open={i===0}><summary>{t(name)}</summary><p>{t(body)}</p></details>)}</div>
@@ -109,7 +110,7 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
             <article class="product" hidden={i!==0}>
               <p class="type">{t(category)}</p><h3>{name}</h3><p class="desc">{t(description)}</p>
               <div class="scenario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d={icons[0]}/></svg>{t(example)}</div>
-              <button class="btn outline" data-contact={'product'+i}>{t(copy.demo)}</button>
+              <a class="btn outline" href="#contact" data-contact={'product'+i}>{t(copy.demo)}</a>
             </article>)}
         </div>
       </div>
@@ -125,14 +126,12 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
             <div class="city"><svg viewBox="0 0 64 64" width="56" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={landmarks[i]}/></svg><h3>{t(country)}</h3></div>
             <strong>{t(role)}</strong>
             <p>{t(body)}</p>
-            <button class="link" data-contact={i===0?'group':'consulting'} data-country={i}>{t(copy.contact)} · {t(country)}</button>
+            <a class="link" href="#contact" data-contact={i===0?'group':'consulting'} data-country={i}>{t(copy.contact)} · {t(country)}</a>
           </article>)}
       </div>
     </div>
   </section>
-  <section class="block contact shade">
-    <div class="wrap"><p class="eyebrow">o7 Digital Group</p><h2 set:html={t(copy.cTitle)}/><button class="btn primary" data-contact="consulting">{t(labels.request)}</button></div>
-  </section>
+  <Contact lang={lang}/>
   </>}
 </main>
 <footer>
@@ -156,14 +155,13 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
     <iframe title={t(olivia.name)} data-widget-url={`/olivia-widget/${lang}/`}></iframe>
   </dialog>
 </>}
-<Contact lang={lang}/>
 {!isLegal && <dialog id="zoom" aria-labelledby="projectName">
   <button class="close" data-close aria-label={t(copy.close)}>✕</button>
   <img alt=""/>
   <div class="row">
     <strong id="projectName"></strong>
     <a class="link" id="project-site" target="_blank" rel="noopener noreferrer">{t(portfolioCopy.visit)}</a>
-    <button class="link" data-contact="consulting">{t(copy.visit)}</button>
+    <a class="link" href="#contact" data-contact="consulting">{t(copy.visit)}</a>
   </div>
 </dialog>}
 <script is:inline set:html={client}></script>

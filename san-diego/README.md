@@ -30,6 +30,6 @@ Le chat Olivia IA est disponible sur l’aperçu local. Il utilise le widget ada
 
 ## Périmètre de la maquette
 
-Les demandes préparent un brouillon à contact@o7digitalgroup.com dans la messagerie du visiteur. Le pays et la demande sont inscrits dans l’objet. Le bouton de copie permet aussi de récupérer le message. Aucune donnée client n’est envoyée à un serveur.
+Le formulaire de la section Contact envoie les demandes à Formspree, avec le pays et le motif sélectionnés. Une connexion est nécessaire pour l’envoi. L’adresse contact@o7digitalgroup.com reste disponible pour écrire directement.
 
 Le futur siège du groupe est prévu à San Diego, en Californie. L’horloge utilise America/Los_Angeles et suit les changements d’heure du Pacifique. Les autres villes du bandeau sont des repères horaires. Les pages portent la directive noindex, nofollow. Aucun déploiement ni changement de DNS n’est inclus.

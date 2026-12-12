@@ -11,7 +11,7 @@ const t = translate(Astro.props.lang);
           <p class="eyebrow">{t(slide.line)}</p>
           {i===0?<h1 set:html={t(slide.title)} />:<h2 set:html={t(slide.title)} />}
           <p class="lead">{t(slide.description)}</p>
-          {slide.target ? <a class="btn primary" href={slide.target}>{t(slide.cta)}</a>:<button class="btn primary" data-contact={slide.subject}>{t(slide.cta)}</button>}
+          <a class="btn primary" href={slide.target ?? '#contact'} data-contact={slide.subject}>{t(slide.cta)}</a>
         </div>
       </article>
     ))}

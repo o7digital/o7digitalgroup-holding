@@ -1,32 +1,175 @@
 ---
-import {email,labels,copy,translate,products,regions} from '../data/catalogue';
-const t=translate(Astro.props.lang);
+import { copy, email, labels, products, regions, translate } from '../data/catalogue';
+import { contactCopy, contactEndpoint, contactOffices } from '../data/contact';
+import { pagePath } from '../data/legal';
+
+const { lang } = Astro.props;
+const t = translate(lang);
 ---
-<dialog id="contact" aria-labelledby="formTitle">
-  <button class="close" data-close aria-label={t(copy.close)}>✕</button>
-  <p class="eyebrow">o7 Digital Group</p>
-  <h2 id="formTitle">{t(copy.talk)}</h2>
-  <form>
-    <label>{t(copy.subject)}
-      <select id="subject">
-        <option value="consulting">{t(copy.consulting)}</option>
-        <option value="migration">{t(labels.migration)}</option>
-        <option value="infra">{t(labels.infra)}</option>
-        {products.map(([name],i)=><option value={'product'+i}>{t(copy.demo)} · {name}</option>)}
-        <option value="group">{t(copy.partnership)}</option>
-      </select>
-    </label>
-    <label>{t(labels.country)}
-      <select id="country" required>
-        <option value="">{t(labels.select)}</option>
-        {regions.map(([name,city],i)=><option value={i}>{t(name)}{i===0?' · '+t(city):''}</option>)}
-        <option value="other">{t(labels.other)}</option>
-      </select>
-    </label>
-    <label>{t(copy.name)}<input id="name" required autocomplete="name" maxlength="90" /></label>
-    <label>{t(copy.message)}<textarea required id="message" rows="3" maxlength="1200"></textarea></label>
-    <p class="hint">{t(copy.hint)}</p><a id="address" class="link" href={'mailto:'+email}>{email}</a>
-    <div class="row"><button type="submit" class="btn primary">{t(copy.compose)}</button><button type="button" class="link" id="copy">{t(copy.copy)}</button></div>
-    <span role="status" id="status" data-success={t(copy.copied)} data-manual={t(copy.manual)}></span>
-  </form>
-</dialog>
+<section class="block shade contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-details">
+      <h2 id="contact-title" tabindex="-1">{t(contactCopy.title)}</h2>
+      <a class="link contact-email" href={`mailto:${email}`}>{email}</a>
+
+      <h3>{t(contactCopy.offices)}</h3>
+      <div class="contact-offices">
+        {contactOffices.map(({ country, company, lines }) => (
+          <div class="contact-office">
+            <h4>{t(country)}</h4>
+            <address>
+              <strong>{company}</strong>
+              {lines.map(line => <span>{t(line)}</span>)}
+            </address>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <h3 id="contact-form-title">{t(contactCopy.formTitle)}</h3>
+      <form id="contact-form" action={contactEndpoint} method="post" aria-labelledby="contact-form-title">
+        <div class="contact-fields">
+          <label>{t(copy.name)}
+            <input id="name" name="name" autocomplete="name" maxlength="90" required />
+          </label>
+          <label>{t(contactCopy.email)}
+            <input type="email" name="email" autocomplete="email" maxlength="254" required />
+          </label>
+          <label>{t(contactCopy.phone)}
+            <input type="tel" name="phone" autocomplete="tel" maxlength="35" />
+          </label>
+          <label>{t(labels.country)}
+            <select id="country" name="country" required>
+              <option value="">{t(labels.select)}</option>
+              {regions.map(([name, city], index) => (
+                <option data-key={index} value={t(name)}>{t(name)}{index === 0 ? ' · ' + t(city) : ''}</option>
+              ))}
+              <option value={t(labels.other)}>{t(labels.other)}</option>
+            </select>
+          </label>
+        </div>
+        <label>{t(copy.subject)}
+          <select id="subject" name="subject" required>
+            <option data-key="consulting">{t(copy.consulting)}</option>
+            <option data-key="migration">{t(labels.migration)}</option>
+            <option data-key="infra">{t(labels.infra)}</option>
+            {products.map(([name], index) => (
+              <option data-key={`product${index}`}>{t(copy.demo)} · {name}</option>
+            ))}
+            <option data-key="group">{t(copy.partnership)}</option>
+          </select>
+        </label>
+        <label>{t(copy.message)}
+          <textarea id="message" name="message" rows="4" maxlength="1200" required></textarea>
+        </label>
+        <p class="hint">
+          {t(contactCopy.notice)}{' '}
+          <a class="link" href={pagePath(lang, 'legal')}>{t(contactCopy.privacy)}</a>
+        </p>
+        <button class="btn primary" type="submit" data-sending={t(contactCopy.sending)}>{t(contactCopy.submit)}</button>
+        <p class="contact-status" role="status" data-success={t(contactCopy.success)}
+          data-error={t(contactCopy.error)} data-rate-limit={t(contactCopy.rateLimit)}></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(32px, 7vw, 104px);
+  }
+
+  .contact-section h2 {
+    margin-top: 0;
+  }
+
+  .contact-email {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-details h3 {
+    margin: 36px 0 18px;
+    font-size: clamp(1.3rem, 2.15vw, 1.85rem);
+  }
+
+  .contact-office {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-office h4 {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  .contact-office address {
+    font-style: normal;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .contact-office strong,
+  .contact-office span {
+    display: block;
+  }
+
+  .contact-office strong {
+    color: var(--ink);
+  }
+
+  .contact-panel {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: clamp(22px, 4vw, 52px);
+    background: var(--dark);
+  }
+
+  .contact-panel h3 {
+    margin-bottom: 24px;
+    font-size: clamp(1.5rem, 2.55vw, 2.1rem);
+  }
+
+  .contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 16px;
+  }
+
+  .contact-panel .btn {
+    margin-top: 4px;
+  }
+
+  .contact-panel .btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+
+  .contact-status:empty {
+    display: none;
+  }
+
+  .contact-status[data-state="success"] {
+    color: var(--accent);
+  }
+
+  .contact-status[data-state="error"] {
+    color: #ffc1b4;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contact-fields {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

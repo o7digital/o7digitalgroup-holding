@@ -68,7 +68,7 @@ summary:after{content:'+';color:var(--accent);font-weight:400;font-size:1.55rem;
 .project-body h3 { font-size: clamp(1.23rem, 1.65vw, 1.75rem); }
 .project-body small { font-size: .86rem; color: var(--muted); }
 .project-body .link { font-size: .88rem; }
-.place{padding:18px 0 0}.place h3{margin:12px 0 14px}.contact{text-align:center}.contact .btn,.contact .eyebrow{margin-inline:auto}.contact .eyebrow:before{display:none}.contact{background:radial-gradient(ellipse at bottom,#303b2188,transparent 70%)}footer .wrap{justify-content:space-between;gap:24px;padding:40px 0;flex-wrap:wrap}footer p{font-size:.9rem;color:#99a3a0}footer .link{font-weight:660}
+.place{padding:18px 0 0}.place h3{margin:12px 0 14px}footer .wrap{justify-content:space-between;gap:24px;padding:40px 0;flex-wrap:wrap}footer p{font-size:.9rem;color:#99a3a0}footer .link{font-weight:660}
 dialog{background:#101515;border:1px solid #ffffff35;border-radius:26px;color:var(--ink);max-height:90svh;width:min(92vw,620px);padding:clamp(24px,3.2vw,50px)}dialog::backdrop{background:#030505cb;backdrop-filter:blur(8px)}body:has(dialog[open]){overflow:hidden}
 .close{display:grid;place-items:center;position:absolute;right:18px;top:18px;width:40px;height:40px;background:#ffffff0c;border-radius:50%}.close:hover{background:#ffffff22}
 dialog h2{font-size:clamp(1.95rem,2.9vw,2.75rem);margin:12px 20px 20px 0}dialog .eyebrow{margin-right:34px}
@@ -116,8 +116,6 @@ form{display:grid;gap:17px}label{font-weight:620;font-size:.94rem;display:grid;g
 .location .link{margin-top:auto;font-weight:650;padding-bottom:4px}
 .location:target{border-top-color:var(--acid)}.location:target h3{color:var(--acid)}
 form{gap:13px}input,select,textarea{padding:11px;border-radius:5px}textarea{min-height:84px}
-#status:empty{display:none}#contact h2{font-size:clamp(1.6rem,2.4vw,2.2rem)}
-#contact{padding:clamp(24px,2.35vw,42px)}
 .legal {
   width: min(58rem, 100% - 2 * var(--inset));
   padding-block: clamp(52px, 7vw, 112px);

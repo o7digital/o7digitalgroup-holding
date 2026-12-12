@@ -12,9 +12,7 @@ demo:'Demander une démo|Request a demo|Solicitar una demo',
 visit:'Parlons de votre projet|Discuss your project|Hablemos de tu proyecto',
 gIntro:'La future holding américaine d’o7 Digital Group aura son siège à San Diego, en Californie. Le groupe réunit les activités de conseil et de développement d’o7 Digital Consulting, les plateformes Olivia et o7, et les services d’infrastructure managée.|o7 Digital Group plans to base its U.S. holding company in San Diego, California. The group brings together o7 Digital Consulting’s advisory and development work, the Olivia and o7 platforms, and managed infrastructure services.|El futuro holding estadounidense de o7 Digital Group tendrá su sede en San Diego, California. El grupo reúne la consultoría y el desarrollo de o7 Digital Consulting, las plataformas Olivia y o7 y los servicios de infraestructura administrada.',
 gTalk:'Proposer un partenariat|Discuss a partnership|Proponer una alianza',
-cTitle:'Que voulez-vous <em>créer ?</em>|What would you like to <em>build?</em>|¿Qué quieres <em>crear?</em>',
-subject:'Objet de votre demande|What can we help with?|Tema de tu consulta',name:'Votre nom|Your name|Tu nombre',message:'Votre message|Your message|Tu mensaje',hint:'Votre messagerie s’ouvrira avec le brouillon. Vous pourrez le relire avant l’envoi.|Your email app will open a draft for you to review before sending.|Se abrirá un borrador en tu aplicación de correo. Podrás revisarlo antes de enviarlo.',
-compose:'Préparer l’e-mail|Compose email|Preparar correo',copy:'Copier le texte|Copy text|Copiar texto',copied:'Texte copié.|Text copied.|Texto copiado.',manual:'Sélectionnez le texte pour le copier.|Select the text to copy it.|Selecciona el texto para copiarlo.',
+subject:'Objet de votre demande|What can we help with?|Tema de tu consulta',name:'Votre nom|Your name|Tu nombre',message:'Votre message|Your message|Tu mensaje',
 close:'Fermer|Close|Cerrar',consulting:'Projet digital ou conseil|Digital project or consulting|Proyecto digital o consultoría',partnership:'Partenariat avec le groupe|Group partnership|Alianza con el grupo'}
 export const services=[
 ['Développement web et e-commerce|Web development and e-commerce|Desarrollo web y comercio electrónico','Nous créons des sites multilingues et des boutiques avec Astro, React et Next.js. Pour une migration vers Astro depuis tout framework, nous reprenons les contenus et redirigeons chaque ancienne adresse vers sa nouvelle page.|We build multilingual websites and online stores using Astro, React and Next.js. When moving to Astro from any framework, we migrate the content and redirect old addresses to their new pages.|Creamos sitios multilingües y tiendas en línea con Astro, React y Next.js. Al migrar a Astro desde cualquier framework, trasladamos el contenido y redirigimos las URL anteriores a sus nuevas páginas.'],
@@ -55,7 +53,6 @@ export const labels = {
   country:'Pays concerné|Country|País',
   other:'Autre pays|Other country|Otro país',
   region:'Pays et contacts|Regional contacts|Países y contacto',
-  request:'Contacter le groupe|Contact the group|Contactar al grupo',
   overview:'Conseil, logiciels<br>et <em>infrastructures.</em>|Consulting, software<br>and <em>infrastructure.</em>|Consultoría, software<br>e <em>infraestructura.</em>',
   next:'Suivant|Next|Siguiente', previous:'Précédent|Previous|Anterior',
   stop:'Suspendre le défilement|Pause slideshow|Pausar presentación',

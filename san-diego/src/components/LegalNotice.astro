@@ -1,5 +1,6 @@
 ---
 import { email, translate } from '../data/catalogue';
+import { formspreePrivacyUrl } from '../data/contact';
 import { legal, legalClosingSections, legalIdentity, legalProcessingSections, legalUseSections } from '../data/legal';
 
 const t = translate(Astro.props.lang);
@@ -60,7 +61,6 @@ const mailto = `mailto:${email}`;
   <section>
     <h2>6. {t(legal.privacy)}</h2>
     <h3>6.1. {t(legal.collected)}</h3>
-    <p>{t(legal.draft)}</p>
     <p>{t(legal.processing)}</p>
     <p>{t(legal.technicalData)}</p>
     <p>{t(legal.chat)}</p>
@@ -78,6 +78,7 @@ const mailto = `mailto:${email}`;
     <h3>6.8. {t(legal.transfersTitle)}</h3>
     <p>{t(legal.transfers)}</p>
     <p><a class="link" href={legalIdentity.hostPrivacy}>{t(legal.hostPrivacy)}</a></p>
+    <p>{t(legal.formspreeTransfers)} <a class="link" href={formspreePrivacyUrl}>{t(legal.formspreePrivacy)}</a></p>
   </section>
 
   {legalClosingSections.map(([title, body], index) => (

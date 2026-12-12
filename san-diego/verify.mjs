@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { regions, features, products, services, email, languages, translate } from './src/data/catalogue.js';
+import { contactEndpoint, contactOffices, formspreePrivacyUrl } from './src/data/contact.js';
 import { legal, legalIdentity, pagePath } from './src/data/legal.js';
 import { olivia } from './src/data/olivia.js';
 import { industries, portfolioCopy, projects } from './src/data/portfolio.js';
@@ -27,7 +28,18 @@ for (const lang of languages) {
   assert.doesNotMatch(html,/New[ _]York|o7digital\.com|@gmail\.com/i);
   assert.ok(html.includes('San Diego<') && html.includes('data-zone="America/Los_Angeles"'));
   assert.ok(html.includes(lang==='fr'?'San Diego, Californie':'San Diego, California'));
-  assert.match(html,/<option value="0">[^<]+San Diego<\/option>/);
+  assert.match(html,/<option\b[^>]*data-key="0"[^>]*>[^<]+San Diego<\/option>/);
+  const form = html.match(/<form\b[^>]*id="contact-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form, 'Visible contact form');
+  assert.ok(form.includes(`action="${contactEndpoint}"`) && form.includes('method="post"'));
+  for (const name of ['name', 'email', 'phone', 'country', 'subject', 'message']) {
+    assert.ok(form.includes(`name="${name}"`), name);
+  }
+  assert.ok(form.includes('href="' + pagePath(lang, 'legal') + '"'));
+  for (const { company, lines } of contactOffices) {
+    assert.ok(html.includes(company), company);
+    assert.ok(html.includes(lines[0]), lines[0]);
+  }
   assert.deepEqual([...new Set([...html.matchAll(/mailto:([^"?]+)/g)].map(m=>m[1]))],[email]);
   assert.equal((html.match(/class="frame /g)||[]).length,5);
   assert.equal((html.match(/class="clock"/g)||[]).length,4);
@@ -65,6 +77,8 @@ for (const lang of languages) {
   assert.ok(notice.includes('noindex,nofollow'));
   assert.ok(notice.includes(legalIdentity.siret) && notice.includes(legalIdentity.publisher));
   assert.ok(notice.includes('href="' + route + '#presence"'));
+  assert.ok(notice.includes('href="' + route + '#contact"'));
+  assert.ok(notice.includes(formspreePrivacyUrl));
   for (const otherLang of languages) {
     assert.ok(notice.includes('hreflang="' + otherLang + '" href="https://www.o7digitalgroup.com' + pagePath(otherLang, 'legal') + '"'));
   }
