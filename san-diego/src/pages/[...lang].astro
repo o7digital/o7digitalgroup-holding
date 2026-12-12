@@ -2,6 +2,7 @@
 import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import Brand from '../components/Brand.astro';
 import LegalNotice from '../components/LegalNotice.astro';
+import Partners from '../components/Partners.astro';
 import Portfolio from '../components/Portfolio.astro';
 import Slider from '../components/Slider.astro';
 import Contact from '../components/Contact.astro';
@@ -119,6 +120,7 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
     </div>
   </section>
   <Portfolio lang={lang}/>
+  <Partners lang={lang}/>
   <section class="block" id="presence">
     <div class="wrap">
       <p class="eyebrow">{t(labels.region)}</p><h2>{t(labels.where)}</h2>

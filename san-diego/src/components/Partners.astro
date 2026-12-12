@@ -1,0 +1,96 @@
+---
+import { translate } from '../data/catalogue';
+
+const t = translate(Astro.props.lang);
+const partners = [
+  {
+    name: 'SecuryTI',
+    url: 'https://securyti.mx/',
+    specialty: 'Cybersécurité et conseil|Cybersecurity and consulting|Ciberseguridad y consultoría',
+  },
+  {
+    name: 'IATERA',
+    url: 'https://www.iatera.com.mx/',
+    specialty: 'Support informatique et infrastructure|IT support and infrastructure|Soporte TI e infraestructura',
+  },
+  {
+    name: 'Servnet',
+    url: 'https://www.servnet.mx/',
+    specialty: 'Internet dédié et télécommunications|Dedicated internet and telecommunications|Internet dedicado y telecomunicaciones',
+  },
+];
+---
+
+<section class="block" id="partenaires" aria-labelledby="partners-title">
+  <div class="wrap">
+    <h2 id="partners-title">{t('Nos partenaires|Our partners|Nuestros socios')}</h2>
+    <ul class="partner-list">
+      {partners.map(({ name, url, specialty }) => (
+        <li>
+          <a class="partner-link" href={url} target="_blank" rel="noopener noreferrer">
+            <strong>{name}</strong>
+            <span class="partner-specialty">{t(specialty)}</span>
+            <span class="partner-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  h2 {
+    margin-top: 0;
+  }
+
+  .partner-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .partner-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: baseline;
+    gap: 8px 16px;
+    height: 100%;
+    padding: clamp(20px, 2.8vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #0c1010;
+  }
+
+  .partner-link:hover,
+  .partner-link:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .partner-link strong {
+    font-size: clamp(1.45rem, 2.5vw, 2.4rem);
+    letter-spacing: -.04em;
+  }
+
+  .partner-specialty {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .partner-arrow {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--accent);
+  }
+
+  @media (max-width: 700px) {
+    .partner-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
