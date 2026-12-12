@@ -69,9 +69,9 @@ export const legalUseSections = [
 
 export const legalProcessingSections = [
   ['Base légale du traitement|Legal basis|Base jurídica del tratamiento', [
-    'Le consentement pour le chat, l’intérêt légitime pour répondre aux demandes et assurer le fonctionnement du site, et l’obligation légale pour les données comptables.',
-    'Consent for chat, legitimate interests in replying to inquiries and operating the site, and legal obligations for accounting records.',
-    'El consentimiento para el chat, el interés legítimo para responder a las solicitudes y operar el sitio, y la obligación legal para los datos contables.',
+    'Le consentement pour les demandes de contact et le chat de l’aperçu local, l’intérêt légitime pour assurer le fonctionnement du site, et l’obligation légale pour les données comptables.',
+    'Consent for contact inquiries and chat in the local preview, legitimate interests in operating the site, and legal obligations for accounting records.',
+    'El consentimiento para las solicitudes de contacto y el chat de la vista previa local, el interés legítimo para operar el sitio y la obligación legal para los datos contables.',
   ].join('|')],
   ['Finalités du traitement|Purposes of processing|Finalidades del tratamiento', [
     'Répondre aux demandes de contact, établir une relation commerciale ou informative, assurer le fonctionnement technique du site et respecter les obligations légales de conservation. Les données ne sont jamais revendues.',
