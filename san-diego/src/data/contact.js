@@ -1,6 +1,16 @@
 export const contactEndpoint = 'https://formspree.io/f/mkjbjlnq';
 export const formspreePrivacyUrl = 'https://formspree.io/legal/privacy-policy/';
 
+export const mexicoOffice = {
+  country: 'Mexique|Mexico|México',
+  company: 'Movisafe Group SAPI de CV',
+  lines: [
+    'Boulevard de Popocatepetl 285',
+    'Col. Los Pirules, CP 54040',
+    'Tlalnepantla de Baz, Edo. de Mexico',
+  ],
+};
+
 export const contactOffices = [
   {
     country: 'France|France|Francia',
@@ -12,6 +22,7 @@ export const contactOffices = [
     company: '9517-6806 Québec inc',
     lines: ['1030, Avenue Muguette', 'Saint-Élie-de-Caxton QC G0X 2N0', 'Canada|Canada|Canadá'],
   },
+  mexicoOffice,
 ];
 
 export const contactCopy = {

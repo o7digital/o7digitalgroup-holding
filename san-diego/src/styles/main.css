@@ -113,6 +113,8 @@ form{display:grid;gap:17px}label{font-weight:620;font-size:.94rem;display:grid;g
 .locations{margin-top:45px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;row-gap:16px}
 .city{display:flex;gap:20px;align-items:center}.city svg{color:var(--acid)}
 .location p{font-size:1.03rem;line-height:1.65;color:var(--muted);margin-bottom:10px;max-width:52ch}
+.location-address{font-style:normal;color:var(--muted);line-height:1.6;margin:0 0 16px}
+.location-address span{display:block}
 .location .link{margin-top:auto;font-weight:650;padding-bottom:4px}
 .location:target{border-top-color:var(--acid)}.location:target h3{color:var(--acid)}
 form{gap:13px}input,select,textarea{padding:11px;border-radius:5px}textarea{min-height:84px}

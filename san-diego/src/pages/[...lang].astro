@@ -6,6 +6,7 @@ import Portfolio from '../components/Portfolio.astro';
 import Slider from '../components/Slider.astro';
 import Contact from '../components/Contact.astro';
 import { languages, translate, labels, copy, regions, landmarks, services, products, icons, email, features } from '../data/catalogue';
+import { mexicoOffice } from '../data/contact';
 import { legal, pagePath } from '../data/legal';
 import { olivia } from '../data/olivia';
 import { portfolioCopy } from '../data/portfolio';
@@ -127,6 +128,12 @@ const menu=[['groupe',copy.group],['expertises',copy.expert],['plateformes',copy
             <div class="city"><svg viewBox="0 0 64 64" width="56" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={landmarks[i]}/></svg><h3>{t(country)}</h3></div>
             <strong>{t(role)}</strong>
             <p>{t(body)}</p>
+            {country === mexicoOffice.country && (
+              <address class="location-address">
+                <strong>{mexicoOffice.company}</strong>
+                {mexicoOffice.lines.map(line => <span>{line}</span>)}
+              </address>
+            )}
             <a class="link" href="#contact" data-contact={i===0?'group':'consulting'} data-country={i}>{t(copy.contact)} · {t(country)}</a>
           </article>)}
       </div>
